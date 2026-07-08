@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TicketTally</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar-nav"></nav>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Admin Console</h1>
+                <p>System configuration, database state, and account managers</p>
+            </div>
+            <button class="btn btn-secondary" onclick="refreshDashboard()">Refresh Data 🔄</button>
+        </header>
+
+        <!-- System Analytics Summary Cards -->
+        <section class="grid grid-cols-3" style="margin-bottom: 2.5rem;">
+            <div class="card stat-card">
+                <div>
+                    <label>Total Events</label>
+                    <div id="stat-events" class="stat-val">0</div>
+                </div>
+                <div class="stat-icon">📅</div>
+            </div>
+
+            <div class="card stat-card">
+                <div>
+                    <label>Total Registered Users</label>
+                    <div id="stat-users" class="stat-val">0</div>
+                </div>
+                <div class="stat-icon">👥</div>
+            </div>
+
+            <div class="card stat-card">
+                <div>
+                    <label>Tickets Purchased</label>
+                    <div id="stat-tickets" class="stat-val">0</div>
+                </div>
+                <div class="stat-icon">🎫</div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-2">
+            <div class="card glass-panel">
+                <h3>Register New Event</h3>
+                <p style="color:var(--text-secondary); margin-bottom:1.5rem; font-size:0.9rem;">Register a scheduled
+                    event listing directly into the registry</p>
+
+                <div id="event-error" class="badge badge-danger"
+                    style="display:none; width:100%; padding:0.75rem; margin-bottom:1rem; text-transform:none;"></div>
+                <div id="event-success" class="badge badge-success"
+                    style="display:none; width:100%; padding:0.75rem; margin-bottom:1rem; text-transform:none;"></div>
+
+                <form id="create-event-form">
+                    <div class="form-group">
+                        <label for="event-title">Event Title</label>
+                        <input type="text" id="event-title" class="form-control" placeholder="Annual Hackathon 2026"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-venue">Venue / Location</label>
+                        <input type="text" id="event-venue" class="form-control" placeholder="Main Auditorium Hall B"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-time">Start Date & Time</label>
+                        <input type="datetime-local" id="event-time" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-status">Initial Status</label>
+                        <select id="event-status" class="form-control" style="background-color: var(--bg-tertiary);">
+                            <option value="DRAFT">Draft</option>
+                            <option value="PUBLISHED">Published</option>
+                            <option value="CANCELLED">Cancelled</option>
+                        </select>
+                    </div>
+
+                    <div
+                        style="margin-top: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <h4 style="margin-bottom: 0rem; font-size: 1.05rem;">Ticket Pricing & Capacity</h4>
+
+                        <div style="display: grid; grid-template-cols: 1fr 1fr; gap: 0.75rem;">
+                            <div class="form-group">
+                                <label for="event-vip-price">VIP Price ($)</label>
+                                <input type="number" step="0.01" id="event-vip-price" class="form-control"
+                                    placeholder="150.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="event-vip-capacity">VIP Capacity</label>
+                                <input type="number" id="event-vip-capacity" class="form-control" placeholder="50"
+                                    required>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; grid-template-cols: 1fr 1fr; gap: 0.75rem;">
+                            <div class="form-group">
+                                <label for="event-regular-price">Regular Price ($)</label>
+                                <input type="number" step="0.01" id="event-regular-price" class="form-control"
+                                    placeholder="50.00" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="event-regular-capacity">Regular Capacity</label>
+                                <input type="number" id="event-regular-capacity" class="form-control" placeholder="200"
+                                    required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Register Event
+                        &rarr;</button>
+                </form>
+            </div>
+
+            <!-- User Creation Form -->
+            <div class="card glass-panel" id="user-creation-panel">
+                <h3>Create New User Profile</h3>
+                <p style="color:var(--text-secondary); margin-bottom:1.5rem; font-size:0.9rem;">Add a user manually.
+                    Will be created with a default password ('defaultpassword').</p>
+
+                <div id="user-error" class="badge badge-danger"
+                    style="display:none; width:100%; padding:0.75rem; margin-bottom:1rem; text-transform:none;"></div>
+                <div id="user-success" class="badge badge-success"
+                    style="display:none; width:100%; padding:0.75rem; margin-bottom:1rem; text-transform:none;"></div>
+
+                <form id="create-user-form">
+                    <div class="form-group">
+                        <label for="user-email">Email Address (used as username)</label>
+                        <input type="email" id="user-email" class="form-control" placeholder="agent@tickettally.com"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-name">Full Name</label>
+                        <input type="text" id="user-name" class="form-control" placeholder="Agent Smith" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-role">System Access Role</label>
+                        <select id="user-role" class="form-control" style="background-color: var(--bg-tertiary);"
+                            required>
+                            <option value="ROLE_TICKET_HOLDER">Ticket Holder</option>
+                            <option value="ROLE_GATE_CONTROLLER">Gate Controller</option>
+                            <option value="ROLE_EVENT_ORGANIZER">Event Organizer</option>
+                            <option value="ROLE_SYSTEM_ADMIN">System Administrator</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Register Account
+                        Profile &rarr;</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Users Management Registry List -->
+        <section class="card" id="user-registry-section" style="margin-top:2.5rem;">
+            <h3>System User Accounts Registry</h3>
+            <p style="color:var(--text-secondary); font-size:0.9rem;">Manage logins, roles, and administrative
+                authorization profiles</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Email/Username</th>
+                            <th>Authorized Role</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <script src="api.js?v=4"></script>
+    <script src="admin.js?v=4"></script>
+</body>
+
+</html>

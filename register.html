@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - TicketTally</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="card auth-card glass-panel" style="max-width: 480px;">
+            <div class="brand">
+                <span class="logo-icon">🎟️</span>
+                <h2>TicketTally</h2>
+            </div>
+            <h2>Create Account</h2>
+            <p>Join us today to book event tickets</p>
+
+            <div id="error-message" class="badge badge-danger"
+                style="display:none; width:100%; padding:0.75rem; margin-bottom:1rem; border-radius:8px; text-transform:none;">
+            </div>
+            <div id="success-message" class="badge badge-success"
+                style="display:none; width:100%; padding:0.75rem; margin-bottom:1rem; border-radius:8px; text-transform:none;">
+            </div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="john@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password (at least 8 chars)</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" minlength="8"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label for="role">Register As</label>
+                    <select id="role" class="form-control" required style="background-color: var(--bg-tertiary);">
+                        <option value="ROLE_TICKET_HOLDER">Ticket Holder (Customer)</option>
+                        <option value="ROLE_GATE_CONTROLLER">Gate Controller (Scanning Agent)</option>
+                        <option value="ROLE_EVENT_ORGANIZER">Event Organizer</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Register</button>
+            </form>
+            <div style="margin-top: 1.5rem; text-align: center; font-size: 0.9rem;">
+                <span style="color: var(--text-secondary);">Already have an account?</span>
+                <a href="index.html" style="color: var(--accent-color); text-decoration:none; font-weight:600;">Sign
+                    In</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="api.js?v=4"></script>
+    <script src="register.js?v=4"></script>
+</body>
+
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Events - TicketTally</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar-nav"></nav>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Explore Events</h1>
+                <p>Browse and buy tickets for upcoming live experiences</p>
+            </div>
+            <div id="user-display"></div>
+        </header>
+
+        <!-- Events Grid -->
+        <section>
+            <div id="events-loader"
+                style="text-align: center; padding: 3rem; font-size: 1.2rem; color: var(--text-secondary);">
+                Loading events...
+            </div>
+
+            <div id="events-grid" class="grid grid-cols-3" style="display: none;">
+                <!-- Dynamically populated event cards -->
+            </div>
+
+            <div id="no-events" class="card" style="display: none; text-align: center; padding: 3rem;">
+                <p style="font-size: 1.1rem; color: var(--text-secondary);">No events found. Check back later!</p>
+            </div>
+
+            <!-- Pagination Controls -->
+            <div id="pagination"
+                style="display: none; justify-content: center; align-items: center; gap: 1rem; margin-top: 2rem;">
+                <button id="prev-page" class="btn btn-secondary">&larr; Previous</button>
+                <span id="page-info" style="color: var(--text-secondary); font-weight: 500;">Page 1 of 1</span>
+                <button id="next-page" class="btn btn-secondary">Next &rarr;</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Purchase Modal -->
+    <div id="purchase-modal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="modal-event-title">Event Title</h3>
+                <button class="modal-close" onclick="closePurchaseModal()">&times;</button>
+            </div>
+            <p id="modal-event-venue" style="color: var(--text-secondary); margin-bottom: 0.5rem;"></p>
+            <p id="modal-event-time" style="color: var(--text-secondary); margin-bottom: 1.5rem;"></p>
+
+            <div id="modal-error" class="badge badge-danger"
+                style="display: none; width: 100%; padding: 0.75rem; margin-bottom: 1rem; text-transform: none;"></div>
+            <div id="modal-success" class="badge badge-success"
+                style="display: none; width: 100%; padding: 0.75rem; margin-bottom: 1rem; text-transform: none;"></div>
+
+            <h4 style="margin-bottom: 0.75rem;">Select Ticket Type</h4>
+            <div id="modal-tiers-list" style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                <!-- Tiers populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Event Modal -->
+    <div id="edit-event-modal" class="modal-overlay">
+        <div class="modal-box" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3>Edit Event ✏️</h3>
+                <button class="modal-close" onclick="closeEditEventModal()">&times;</button>
+            </div>
+
+            <div id="edit-event-error" class="badge badge-danger"
+                style="display: none; width: 100%; padding: 0.75rem; margin-bottom: 1rem; text-transform: none;"></div>
+            <div id="edit-event-success" class="badge badge-success"
+                style="display: none; width: 100%; padding: 0.75rem; margin-bottom: 1rem; text-transform: none;"></div>
+
+            <form id="edit-event-form">
+                <input type="hidden" id="edit-event-id">
+                
+                <div class="form-group">
+                    <label for="edit-event-title">Event Title</label>
+                    <input type="text" id="edit-event-title" class="form-control" placeholder="Event Title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-event-venue">Venue / Location</label>
+                    <input type="text" id="edit-event-venue" class="form-control" placeholder="Venue / Location" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-event-time">Start Date & Time</label>
+                    <input type="datetime-local" id="edit-event-time" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="edit-event-status">Event Status</label>
+                    <select id="edit-event-status" class="form-control" style="background-color: var(--bg-tertiary);">
+                        <option value="DRAFT">Draft</option>
+                        <option value="PUBLISHED">Published</option>
+                        <option value="CANCELLED">Cancelled</option>
+                    </select>
+                </div>
+
+                <div style="margin-top: 1.5rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <h4 style="margin-bottom: 0rem; font-size: 1.05rem;">Ticket Pricing & Capacity</h4>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                        <div class="form-group">
+                            <label for="edit-event-vip-price">VIP Price ($)</label>
+                            <input type="number" step="0.01" id="edit-event-vip-price" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-event-vip-capacity">VIP Capacity</label>
+                            <input type="number" id="edit-event-vip-capacity" class="form-control" placeholder="0" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                        <div class="form-group">
+                            <label for="edit-event-regular-price">Regular Price ($)</label>
+                            <input type="number" step="0.01" id="edit-event-regular-price" class="form-control" placeholder="0.00" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="edit-event-regular-capacity">Regular Capacity</label>
+                            <input type="number" id="edit-event-regular-capacity" class="form-control" placeholder="0" required>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Save Changes &rarr;</button>
+            </form>
+        </div>
+    </div>
+
+
+    <script src="api.js?v=4"></script>
+    <script src="events.js?v=4"></script>
+</body>
+
+</html>

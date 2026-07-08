@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gate Scanner - TicketTally</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar-nav"></nav>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+        <header>
+            <div>
+                <h1>Gate Access Terminal</h1>
+                <p>Validate ticket credentials for entry confirmation</p>
+            </div>
+        </header>
+
+        <section class="scan-area">
+            <div class="card scanner-terminal glass-panel">
+                <span style="font-size:3.5rem; display:block; margin-bottom:1rem;">🎛️</span>
+                <h3>Scan Ticket</h3>
+                <p style="color:var(--text-secondary); margin-bottom:2rem; font-size:0.9rem;">Input the serial code
+                    manually or scan the ticket barcode</p>
+
+                <form id="scan-form">
+                    <div class="form-group" style="text-align:left;">
+                        <label for="controller-id">Controller/Gate Operator ID</label>
+                        <!-- Prepopulated with active user ID or manual set -->
+                        <input type="number" id="controller-id" class="form-control" placeholder="Controller User ID"
+                            required>
+                    </div>
+
+                    <div class="form-group" style="text-align:left;">
+                        <label for="serial-number">Ticket Serial Number (UUID)</label>
+                        <input type="text" id="serial-number" class="form-control"
+                            placeholder="e.g. 5D8A3F12-88B9-45EF..." required
+                            style="text-transform:uppercase; font-family:monospace; letter-spacing:1px;">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:100%; margin-top:1rem;">Process Scan
+                        Verification &rarr;</button>
+                </form>
+
+                <!-- Scan Results (Color code dynamically toggled) -->
+                <div id="scan-result" class="scan-result-card">
+                    <div id="result-status"
+                        style="font-size:1.5rem; text-transform:uppercase; letter-spacing:1px; margin-bottom:0.5rem;">
+                        GRANTED</div>
+                    <div id="result-details" style="font-size:0.9rem; font-weight:normal; opacity:0.85;">Ticket serial
+                        verified. Entry approved.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="api.js?v=4"></script>
+    <script src="scanner.js?v=4"></script>
+</body>
+
+</html>
